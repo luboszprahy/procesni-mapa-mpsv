@@ -8,6 +8,25 @@ z provozu a **HTML mapu výchozím stavem rozbalenou až na aktivity**.
 
 Předchozí stav: 1.0.0.101 — mapa (F20–F33), 1.0.0.100 — F15/F16/F17.
 
+## Souběžně: nasazení přes PnP PowerShell (13.09.2026)
+
+Vedle prohlížečové cesty (`setup_sharepoint.js` / `import_data.js`) je nově
+**nasazení bez člověka u konzole** — app-only certifikátem, skripty
+`src/sp_create_site.ps1`, `sp_provision.ps1`, `sp_import.ps1`,
+`sp_publish_mapa.ps1`. Přístupovou vrstvu drží samostatný projekt
+„agentní mód pro M365".
+
+Ověřeno nasazením do vlastního dev tenantu **PPF637** (ne PPF DEV, ne MPSV):
+web `/sites/procesnimapa`, 7 seznamů, 3 knihovny, 439 položek anonymizovaných
+dat, mapa vystavená a zkontrolovaná v prohlížeči. Import je idempotentní;
+přepínač `-Clear` listy před importem vyprázdní, což je potřeba, když se
+změní hodnoty u položek, které už v listu jsou — běžný běh je podle `Title`
+jen přeskočí. Přesně to nastalo po změně anonymizační mapy útvarů z F24.
+
+Mapa je na webu **odkazem**, ne vloženým rámcem: SharePoint vykreslí iframe
+jen z domén uvedených v Admin centru mezi zdroji vkládání, vlastní tenant
+tam není a Embed web part pak zobrazí prázdnou plochu bez chyby v konzoli.
+
 ## CO JE NA TOBĚ — v tomhle pořadí
 
 1. **Otestuj balík 1.0.0.107 na PPF DEV.** Celá sada je v **`deploy/ppf/`**,
