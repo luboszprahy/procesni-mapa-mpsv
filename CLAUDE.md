@@ -75,6 +75,9 @@ Windows. Python **jen z venv** — `openpyxl` je nainstalovaný tam, ne v systé
 Skripty se spouštějí **z kořene projektu**, cesty k `input/`, `runs/`, `viz/`
 jsou relativní. Cesty piš s lomítky dopředu, zpětná lomítka se v markdownu lámou.
 
+Nový stroj (`.venv` se přes git nepřenáší): `python -m venv .venv`, pak
+`.venv/Scripts/python.exe -m pip install openpyxl pyyaml`; Node je potřeba pro `check_*.js`.
+
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
 $py = ".venv/Scripts/python.exe"
@@ -118,7 +121,8 @@ Prohlédnutí HTML v prohlížeči: `file://` bývá blokované, spusť
 |---|---|
 | `src/schema.json` | **jediný zdroj pravdy** o struktuře SharePoint listů; čte ho validátor i oba generátory |
 | `kody.json` | zmrazený rejstřík identifikačních kódů — jednou přidělený kód se nemění |
-| `PRD.md` / `PLAN.md` / `STATUS.md` | zadání / postup / stav; `STATUS.md` má nahoře „CO JE NA TOBĚ" a „CO DĚLÁM JÁ" |
+| `PRD.md` / `PLAN.md` / `STATUS.md` | zadání / postup / stav; `STATUS.md` má nahoře „CO JE NA TOBĚ" |
+| `PLAN-archiv.md` / `STATUS-archiv.md` / `docs/archiv/` | historie, nečíst na startu |
 | `AUDIT.md` | nálezy nezávislého auditu a jejich vyřízení |
 | `deploy/ppf/`, `deploy/mpsv/` | hotové nasazovací sady; **generují se**, needitovat ručně |
 | `src/make_deploy_ppf.py`, `src/make_deploy_mpsv.py` | generátory obou sad; sdílejí popisy flow a bránu proti GUIDům |
